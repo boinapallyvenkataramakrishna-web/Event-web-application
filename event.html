@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon 2026</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background: linear-gradient(to right, #141e30, #243b55);
+            color: white;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 12px;
+        }
+
+        nav button {
+            color: white;
+            margin: 0 10px;
+            background: none;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        section {
+            display: none;
+            padding: 40px 20px;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            margin: 20px auto;
+            width: 80%;
+            border-radius: 15px;
+        }
+
+        .domains {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .domain-box {
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            background: linear-gradient(45deg, #ff6a00, #ee0979);
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            background: #00c6ff;
+            color: white;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            color: black;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            border: 1px solid black;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.8);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🚀 Hackathon 2026</h1>
+        <p>Innovate • Build • Compete</p>
+    </header>
+
+    <nav>
+        <button onclick="showSection('home')">Home</button>
+        <button onclick="showSection('event')">Events</button>
+        <button onclick="showSection('domains')">Domains</button>
+        <button onclick="showSection('register')">Register</button>
+        <button onclick="showSection('login')">Admin Login</button>
+    </nav>
+
+    <!-- HOME -->
+    <section id="home" class="active">
+        <div class="card">
+            <h2>About Event</h2>
+            <p>Join a 24-hour coding challenge and build innovative solutions.</p>
+        </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section id="event">
+        <div class="card">
+            <h2>📅 Events</h2>
+            <div class="domains" id="eventList"></div>
+        </div>
+
+        <div class="card" id="eventDetails" style="display:none;"></div>
+    </section>
+
+    <!-- DOMAINS -->
+    <section id="domains">
+        <div class="card">
+            <h2>Domains</h2>
+            <div class="domains">
+                <div class="domain-box">AI</div>
+                <div class="domain-box">ML</div>
+                <div class="domain-box">Web Dev</div>
+                <div class="domain-box">App Dev</div>
+                <div class="domain-box">Cybersecurity</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REGISTER -->
+    <section id="register">
+        <div class="card">
+            <h2>Register for Event</h2>
+
+            <input type="text" id="eventName" placeholder="Selected Event" readonly>
+            <input type="text" id="name" placeholder="Name">
+            <input type="email" id="email" placeholder="Email">
+
+            <select id="domain">
+                <option>AI</option>
+                <option>ML</option>
+                <option>Web Dev</option>
+                <option>App Dev</option>
+                <option>Cybersecurity</option>
+            </select>
+
+            <button onclick="register()">Submit</button>
+            <p id="msg"></p>
+        </div>
+    </section>
+
+    <!-- ADMIN LOGIN -->
+    <section id="login">
+        <div class="card">
+            <h2>Admin Login</h2>
+            <input type="text" id="adminUser" placeholder="Username">
+            <input type="password" id="adminPass" placeholder="Password">
+            <button onclick="login()">Login</button>
+            <p id="loginMsg"></p>
+        </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="admin">
+        <div class="card">
+            <h2>Admin Dashboard</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Event</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Domain</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="data"></tbody>
+            </table>
+
+            <button onclick="logout()">Logout</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Hackathon</p>
+    </footer>
+
+    <script>
+
+        // Navigation
+        function showSection(id) {
+            document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+            document.getElementById(id).classList.add("active");
+        }
+
+        // Events
+        let events = [
+            { name: "Hackathon 2026", date: "10-11 June", desc: "24-hour coding challenge" },
+            { name: "AI & ML Summit", date: "20 June", desc: "AI & ML concepts" },
+            { name: "Web Dev Challenge", date: "25 June", desc: "Frontend & Backend" }
+        ];
+
+        // Load Events
+        function loadEvents() {
+            let list = document.getElementById("eventList");
+            list.innerHTML = "";
+
+            events.forEach((e, i) => {
+                list.innerHTML += `
+        <div class="domain-box">
+            <h3>${e.name}</h3>
+            <p>${e.date}</p>
+            <button onclick="viewEvent(${i})">View</button><br><br>
+            <button onclick="selectEvent(${i})">Register</button>
+        </div>`;
+            });
+        }
+
+        // View Event
+        function viewEvent(i) {
+            let e = events[i];
+            let d = document.getElementById("eventDetails");
+            d.style.display = "block";
+            d.innerHTML = `<h2>${e.name}</h2><p>${e.date}</p><p>${e.desc}</p>`;
+        }
+
+        // Select Event
+        function selectEvent(i) {
+            document.getElementById("eventName").value = events[i].name;
+            showSection('register');
+        }
+
+        // Register
+        function register() {
+            let eventName = document.getElementById("eventName").value;
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let domain = document.getElementById("domain").value;
+
+            if (!eventName || !name || !email) {
+                document.getElementById("msg").innerText = "Fill all fields!";
+                return;
+            }
+
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+            users.push({ eventName, name, email, domain });
+            localStorage.setItem("users", JSON.stringify(users));
+
+            document.getElementById("msg").innerText = "Registered Successfully!";
+        }
+
+        // Admin Login
+        function login() {
+            if (adminUser.value === "admin" && adminPass.value === "1234") {
+                showSection('admin');
+                loadData();
+            } else {
+                loginMsg.innerText = "Invalid Login!";
+            }
+        }
+
+        // Load Data
+        function loadData() {
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+            let table = document.getElementById("data");
+            table.innerHTML = "";
+
+            users.forEach((u, i) => {
+                table.innerHTML += `
+        <tr>
+        <td>${u.eventName}</td>
+        <td>${u.name}</td>
+        <td>${u.email}</td>
+        <td>${u.domain}</td>
+        <td><button onclick="deleteUser(${i})">Delete</button></td>
+        </tr>`;
+            });
+        }
+
+        // Delete
+        function deleteUser(i) {
+            let users = JSON.parse(localStorage.getItem("users"));
+            users.splice(i, 1);
+            localStorage.setItem("users", JSON.stringify(users));
+            loadData();
+        }
+
+        // Logout
+        function logout() {
+            showSection('home');
+        }
+
+        // Load
+        window.onload = loadEvents;
+
+    </script>
+
+</body>
+
+</html>
